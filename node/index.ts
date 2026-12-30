@@ -79,7 +79,7 @@ const native: {
     deltas: boolean,
   ): string;
   scan(frame: Buffer): number;
-} = require("./ship.node");
+} = require("./native.js");
 
 export function countTransactions(frame: Uint8Array): number {
   return native.scan(Buffer.isBuffer(frame) ? frame : Buffer.from(frame));

@@ -6,7 +6,7 @@ repository = "https://github.com/blocdraig/antelope-ship"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.95"
-publish = false
+publish = ["crates-io"]
 
 [package.metadata.docs.rs]
 features = ["client"]

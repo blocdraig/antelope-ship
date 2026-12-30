@@ -4,6 +4,26 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { checkNativePaths } from "../scripts/native.mjs";
+import { checkContents } from "../scripts/privacy.mjs";
+
+test("release checks redact email matches in text and unaligned binary data", () => {
+  const address = ["example+release", "example.invalid"].join("@");
+  for (const encoding of ["utf8", "utf16le"]) {
+    for (const offset of [0, 1]) {
+      const bytes = Buffer.concat([
+        Buffer.alloc(offset),
+        Buffer.from(address, encoding),
+      ]);
+      assert.throws(() => checkContents(bytes, "fixture"), {
+        message: "Possible email address in fixture",
+      });
+    }
+  }
+  checkContents(
+    Buffer.from("@blocdraig/antelope-ship-linux-x64-gnu"),
+    "fixture",
+  );
+});
 
 test("binary checks reject foreign profile paths without logging them", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "ship-paths-"));

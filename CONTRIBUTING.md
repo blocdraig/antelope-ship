@@ -29,3 +29,5 @@ cargo +1.95.0 test --locked --workspace --all-features
 - Keep the SDK and optional benchmark lockfiles separate. Review automated dependency updates against the compatibility matrix. Record user-facing changes under Unreleased in the [changelog](CHANGELOG.md).
 
 For vulnerabilities, follow the [security policy](SECURITY.md).
+
+Maintainers can run `pnpm release:check` for local dry runs. See the [release guide](docs/releasing.md) for the first release, privacy checks and trusted publishing.

@@ -17,7 +17,7 @@ const wire: {
     chain: string | undefined,
     deltas: boolean,
   ): string;
-} = require("./ship.node");
+} = require("./native.js");
 export interface Status {
   head: Position;
   lib: Position;

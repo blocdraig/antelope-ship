@@ -18,6 +18,7 @@
     "bench:stream": "pnpm run build && node bench/legacy/stream.mjs",
     "bench:indexing": "pnpm run build && node bench/legacy/indexing.mjs",
     "bundle": "pnpm run build && npm pack ./dist --pack-destination target",
+    "release:check": "pnpm run build && node scripts/release.mjs pack && node test/package.mjs --registry-pack && cargo publish --dry-run --locked --allow-dirty -p antelope-ship --all-features && node scripts/release.mjs crate",
     "live": "pnpm run build && node bench/legacy/live.mjs",
     "capture": "pnpm run build && node bench/wax.mjs",
     "bench:abi": "pnpm run build && node bench/legacy/abi.mjs",

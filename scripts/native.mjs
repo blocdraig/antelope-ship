@@ -44,7 +44,10 @@ const profilePath =
   /[\\/](?:users|documents and settings|home|root|var[\\/]folders)[\\/]/i;
 
 export function checkNativePaths(file) {
-  const bytes = readFileSync(file);
+  checkPaths(readFileSync(file), file);
+}
+
+export function checkPaths(bytes, file) {
   // A wide string can begin at either byte alignment in a binary.
   if (
     profilePath.test(bytes.toString("latin1")) ||

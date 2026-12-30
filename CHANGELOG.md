@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Prepared the npm SDK with platform-specific optional binaries and a release workflow that scans npm and Cargo archives for personal paths and email addresses.
+
 - Enabled Cargo path sanitization in the native build scripts and retained independent binary path checks.
 - Pinned Rust 1.101.0 for development and benchmarks. Added a CI check for Rust 1.95.0, the minimum supported by the core and client.
 

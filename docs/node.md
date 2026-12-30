@@ -1,5 +1,9 @@
 # Node.js and TypeScript guide
 
+## Registry packages
+
+The npm distribution uses a single install command, `npm install antelope-ship`. Keep optional dependencies enabled. npm selects one exact-version native package under `@blocdraig` for Windows x64, macOS x64 or ARM64, or Linux x64 or ARM64 with glibc. The Linux builds use Ubuntu 22.04. No install script downloads or compiles code. For musl or another unsupported target, build from source with a compatible Rust toolchain.
+
 ## Build and install locally
 
 Use Node 22.12.0 or newer, pnpm 12.31.0, npm and rustup with a native linker. The CommonJS entry point for WharfKit 4.0.2 loads ESM dependencies synchronously. Put Cargo and rustc on PATH. Run from the repository root with Cargo's default target directory. Rustup selects the version in [rust-toolchain.toml](../rust-toolchain.toml).
