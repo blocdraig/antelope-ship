@@ -67,8 +67,9 @@ jobs:
           path: target/registry
           merge-multiple: true
       - run: node scripts/release.mjs verify
-      - run: cargo publish --locked --dry-run --all-features -p antelope-ship
+      - run: cargo package --locked --all-features -p antelope-ship
       - run: node scripts/release.mjs crate
+      - run: cargo publish --locked --dry-run --all-features -p antelope-ship
       - name: Record checksums
         run: cd target/registry && sha256sum *.tgz | tee SHA256SUMS
         shell: bash

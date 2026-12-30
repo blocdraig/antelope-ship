@@ -23,8 +23,9 @@ Use the approved tag in a clean checkout. The following commands include real up
 set -e
 (cd target/registry && sha256sum -c SHA256SUMS)
 node scripts/release.mjs verify
-cargo publish --locked --dry-run --all-features -p antelope-ship
+cargo package --locked --all-features -p antelope-ship
 node scripts/release.mjs crate
+cargo publish --locked --dry-run --all-features -p antelope-ship
 ```
 
 After approval, publish the crate and platform packages before the SDK. npm may prompt for authentication for each package.
