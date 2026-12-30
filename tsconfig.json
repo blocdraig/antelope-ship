@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "strict": true,
+    "esModuleInterop": true,
+    "declaration": true,
+    "outDir": "dist",
+    "rootDir": "node",
+    "types": ["node"],
+    "noEmitOnError": true,
+    "skipLibCheck": true
+  },
+  "include": ["node/*.ts"]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "codec-bench",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@noble/curves": "2.5.2",
+    "@noble/hashes": "2.5.1",
+    "@wharfkit/antelope": "4.0.2",
+    "bn.js": "5.2.5",
+    "esbuild": "0.28.2",
+    "pako": "3.0.3"
+  },
+  "packageManager": "pnpm@12.31.0"
+}

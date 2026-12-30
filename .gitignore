@@ -1,0 +1,9 @@
+node_modules/
+target/
+captures/
+results/
+*.node
+*.bin
+.env*
+dist/
+*.tgz

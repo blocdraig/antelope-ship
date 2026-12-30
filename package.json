@@ -1,0 +1,39 @@
+{
+  "name": "antelope-ship",
+  "private": true,
+  "license": "MIT",
+  "type": "commonjs",
+  "packageManager": "pnpm@12.31.0",
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/ws": "8.18.2",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
+  },
+  "scripts": {
+    "build": "tsc && node bench/build.mjs",
+    "test": "pnpm run build && cargo test --locked --workspace && node --test test/*.test.mjs",
+    "bench": "pnpm run build && node bench/legacy/run.mjs",
+    "bench:visitor": "node bench/visitor.mjs",
+    "bench:stream": "pnpm run build && node bench/legacy/stream.mjs",
+    "bench:indexing": "pnpm run build && node bench/legacy/indexing.mjs",
+    "bundle": "pnpm run build && npm pack ./dist --pack-destination target",
+    "live": "pnpm run build && node bench/legacy/live.mjs",
+    "capture": "pnpm run build && node bench/wax.mjs",
+    "bench:abi": "pnpm run build && node bench/legacy/abi.mjs",
+    "bench:sdk": "pnpm run build && node bench/codecs/run.mjs --sdk",
+    "capture:abis": "node bench/fetch-abis.mjs",
+    "bench:install": "pnpm --dir bench/legacy install --frozen-lockfile --ignore-scripts",
+    "test:legacy": "pnpm run build && node --test bench/legacy/test.mjs"
+  },
+  "dependencies": {
+    "@wharfkit/antelope": "4.0.2",
+    "ws": "8.23.4"
+  },
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts"
+}

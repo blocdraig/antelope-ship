@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: cargo
+    directories:
+      - /
+      - /bench/codecs
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /bench/codecs
+    schedule:
+      interval: weekly
+  # Keep comparison versions pinned while allowing security updates for review.
+  - package-ecosystem: npm
+    directory: /bench/legacy
+    open-pull-requests-limit: 0
+    schedule:
+      interval: weekly
