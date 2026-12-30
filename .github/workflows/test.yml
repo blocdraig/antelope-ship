@@ -8,7 +8,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: rustup toolchain install 1.95.0 --profile minimal --no-self-update
-      - run: cargo +1.95.0 test --locked --workspace
+      - run: cargo +1.95.0 test --locked -p antelope-ship
+      - run: cargo +1.95.0 test --locked --workspace --all-features
+      - name: Keep transport dependencies out of the default decoder
+        run: |
+          cargo +1.95.0 tree --locked -p antelope-ship -e normal --prefix none > dependencies.txt
+          if grep -E '^(tungstenite|rustls) ' dependencies.txt; then
+            exit 1
+          fi
 
   test:
     strategy:
@@ -36,7 +43,7 @@ jobs:
             exit 1
           fi
       - run: cargo fmt --all --check
-      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
       - run: pnpm test
       - run: pnpm bundle
       - run: node test/package.mjs

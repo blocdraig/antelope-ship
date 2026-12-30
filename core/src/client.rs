@@ -1,5 +1,5 @@
 //! Blocking irreversible SHIP transport. The callback owns commit boundaries.
-use antelope_ship::{
+use crate::{
     protocol::{validate, Status},
     Frame,
 };

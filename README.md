@@ -45,6 +45,6 @@ Omit `endBlock` to keep following the chain. Save your checkpoint after processi
 ## Guides
 
 - [Node.js and TypeScript](docs/node.md) — filters, workers, ABI decoding, checkpoints and rollback
-- [Rust](docs/rust.md) — borrowed actions, offline decoding and the WebSocket client
+- [Rust](docs/rust.md) — borrowed actions, offline decoding and the optional `client` feature
 - [Compatibility](docs/compatibility.md) · [Benchmarks](BENCHMARKS.md)
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)

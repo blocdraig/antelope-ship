@@ -1,4 +1,4 @@
-use antelope_ship_client::Client;
+use antelope_ship::client::Client;
 use std::io::Result;
 fn main() -> Result<()> {
     let mut client = Client::new(

@@ -1,12 +1,26 @@
 # Rust guide
 
-The [Rust core](../core/src/lib.rs) has no Node dependency. Use the local Cargo path `core` and call `antelope_ship::decode(&frame, Filter::default())` for flat ordered actions grouped by transaction. The Node layer builds the tree and handles WebSocket transport.
+The [`antelope-ship` crate](../core/src/lib.rs) requires Rust 1.95 or newer. The default build decodes frames offline without Node.js, WebSocket or TLS dependencies. For a sibling checkout, add this dependency to your application.
 
-Rust callers can load a contract with `antelope_ship::ContractAbi::from_json(&json)?` and call `abi.decode_action("transfer", &bytes)?` or `abi.decode_hex("transfer", &hex)?` on the mutable handle to get JSON text. Use Rust 1.95 or newer.
+```toml
+[dependencies]
+antelope-ship = { path = "../antelope-ship/core" }
+```
+
+Call `antelope_ship::decode(&frame, Filter::default())` for flat ordered actions grouped by transaction. The Node layer builds the tree and handles WebSocket transport.
+
+Rust callers can load a contract with `antelope_ship::ContractAbi::from_json(&json)?` and call `abi.decode_action("transfer", &bytes)?` or `abi.decode_hex("transfer", &hex)?` on the mutable handle to get JSON text.
 
 ## Native Rust transport
 
-The separate `antelope-ship-client` crate in `client/` provides a blocking irreversible WebSocket reader with TLS, schema and history checks, endpoint rotation, timeouts, batching and metrics. Run `cargo run --locked -p antelope-ship-client --example live -- <ws-url>` for 16 recent irreversible blocks with deltas. Configure `Client::new(url)` and call `stream(start, end, previous_id, callback)` on a dedicated thread. Pass the last committed ID on resume. The callback receives a borrowed frame and metrics, and must validate and commit its work before returning success. Rust callers own checkpoint persistence. Reversible delivery and managed ABI history are currently Node features.
+Enable the `client` feature on the same dependency to use the [WebSocket client](../core/src/client.rs).
+
+```toml
+[dependencies]
+antelope-ship = { path = "../antelope-ship/core", features = ["client"] }
+```
+
+`antelope_ship::client::Client` provides a blocking irreversible WebSocket reader with TLS, schema and history checks, endpoint rotation, timeouts, batching and metrics. From the repository root, run `cargo run --locked -p antelope-ship --features client --example live -- <ws-url>` for 16 recent irreversible blocks with deltas. Configure `Client::new(url)` and call `stream(start, end, previous_id, callback)` on a dedicated thread. Pass the last committed ID on resume. The callback receives a borrowed frame and metrics, and must validate and commit its work before returning success. Rust callers own checkpoint persistence. Reversible delivery and managed ABI history are currently Node features.
 
 Use `Frame::visit_deltas` for raw delta rows, `ContractRow::parse` for contract rows and `ContractAbi::decode_table`, `decode_result` and `encode` for ABI conversion. `decode_extended` adds details and deltas to the owned representation.
 

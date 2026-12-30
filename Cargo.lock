@@ -8,16 +8,8 @@ version = "0.1.0"
 dependencies = [
  "hex",
  "rs_abieos",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "antelope-ship-client"
-version = "0.1.0"
-dependencies = [
- "antelope-ship",
  "rustls",
+ "serde",
  "serde_json",
  "tungstenite",
 ]

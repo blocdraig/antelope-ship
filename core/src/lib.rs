@@ -1,4 +1,7 @@
 //! Structural decoder for Antelope state history v0 trace frames.
+//! Enable the `client` feature for blocking WebSocket streaming.
+#[cfg(feature = "client")]
+pub mod client;
 mod contract;
 mod delta;
 pub mod protocol;

@@ -1,5 +1,5 @@
 //! Local SHIP peer. No public endpoint, credentials or captured blocks required.
-use antelope_ship_client::Client;
+use antelope_ship::client::Client;
 use serde_json::json;
 use std::{
     io,
@@ -12,7 +12,7 @@ use tungstenite::{Message, WebSocket};
 type Peer = WebSocket<TcpStream>;
 
 fn hello() -> String {
-    let structs: Vec<_> = include_str!("../../core/src/v0.txt")
+    let structs: Vec<_> = include_str!("../src/v0.txt")
         .lines()
         .map(|line| {
             let mut words = line.split_whitespace();

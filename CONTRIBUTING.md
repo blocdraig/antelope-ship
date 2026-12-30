@@ -5,7 +5,7 @@ Use the toolchain in the [quick start](README.md). Run these checks from the rep
 ```sh
 pnpm install --frozen-lockfile
 cargo fmt --all --check
-cargo clippy --locked --workspace --all-targets -- -D warnings
+cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
 pnpm test
 pnpm bundle
 node test/package.mjs
@@ -13,7 +13,13 @@ node test/package.mjs
 
 `pnpm test` builds the addon, runs the full Rust workspace and runs the Node.js tests. The Rust transport tests use local WebSocket peers. No blockchain service or credentials are required.
 
-To reproduce the minimum Rust version check, run `rustup toolchain install 1.95.0 --profile minimal` and `cargo +1.95.0 test --locked --workspace`. Use the pinned toolchain for native addon builds.
+To reproduce the minimum Rust version checks, run the following commands. Use the pinned toolchain for native addon builds.
+
+```sh
+rustup toolchain install 1.95.0 --profile minimal
+cargo +1.95.0 test --locked -p antelope-ship
+cargo +1.95.0 test --locked --workspace --all-features
+```
 
 ## Pull requests
 

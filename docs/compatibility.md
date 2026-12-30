@@ -18,7 +18,7 @@ Live v0 checks have covered WAX Mainnet, WAX Testnet and Jungle4. Other Antelope
 ## Runtime support
 
 - Node.js requires 22.12 or newer. The native addon must match the target OS, architecture and runtime environment. Build a separate archive for each target.
-- Development and native addon builds use Rust 1.101.0. The Rust core and client require Rust 1.95 or newer. CI also tests the workspace on Rust 1.95.0. The core can decode offline without Node.js. The Rust client streams irreversible blocks. Reversible delivery with rollback handling and managed ABI history are available in Node.js.
+- Development and native addon builds use Rust 1.101.0. The Rust crate requires Rust 1.95 or newer. CI also tests the workspace on Rust 1.95.0. The core can decode offline without Node.js. The optional `client` feature streams irreversible blocks. Reversible delivery with rollback handling and managed ABI history are available in Node.js.
 - The Rust primary action visitor excludes notifications. Use the owned decoder when receiver-specific traces matter.
 
 The project is pre-1.0. APIs and checkpoint formats can change. Pin a revision, read the [changelog](../CHANGELOG.md) and test replay and recovery before upgrading.

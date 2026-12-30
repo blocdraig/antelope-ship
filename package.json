@@ -12,7 +12,7 @@
   },
   "scripts": {
     "build": "tsc && node bench/build.mjs",
-    "test": "pnpm run build && cargo test --locked --workspace && node --test test/*.test.mjs",
+    "test": "pnpm run build && cargo test --locked -p antelope-ship && cargo test --locked --workspace --all-features && node --test test/*.test.mjs",
     "bench": "pnpm run build && node bench/legacy/run.mjs",
     "bench:visitor": "node bench/visitor.mjs",
     "bench:stream": "pnpm run build && node bench/legacy/stream.mjs",
