@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "antelope-ship"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "hex",
  "rs_abieos",
@@ -16,7 +16,7 @@ dependencies = [
 
 [[package]]
 name = "antelope-ship-node"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "antelope-ship",
  "napi",

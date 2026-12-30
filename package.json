@@ -31,7 +31,7 @@
     "@wharfkit/antelope": "4.0.2",
     "ws": "8.23.4"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "engines": {
     "node": ">=22.12.0"
   },

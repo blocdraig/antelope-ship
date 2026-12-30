@@ -19,7 +19,7 @@ Node requires the native `ship.node` addon at runtime. Keep generated binaries o
 Install the resulting archive in a consumer project on the same OS, architecture and compatible runtime environment. The archive includes the compiled addon and TypeScript declarations. Consumers do not need Rust or pnpm.
 
 ```sh
-npm install /path/to/antelope-ship/target/antelope-ship-0.1.0.tgz
+npm install /path/to/antelope-ship/target/antelope-ship-0.1.1.tgz
 ```
 
 Use pnpm for development and commit only pnpm-lock.yaml for Node dependencies. The root and generated npm packages are marked private. Registry distribution still needs tested platform binaries and a release process.

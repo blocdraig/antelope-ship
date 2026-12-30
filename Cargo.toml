@@ -4,7 +4,7 @@ members = ["core"]
 [package]
 license = "MIT"
 name = "antelope-ship-node"
-version = "0.1.0"
+version = "0.1.1"
 publish = false
 edition = "2021"
 
