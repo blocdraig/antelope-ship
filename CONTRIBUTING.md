@@ -1,6 +1,6 @@
 # Contributing
 
-Use the toolchain in the [quick start](README.md). Run these checks from the repository root.
+Use the toolchain in the [source build guide](docs/node.md). Run these checks from the repository root.
 
 ```sh
 pnpm install --frozen-lockfile

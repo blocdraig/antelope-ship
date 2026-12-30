@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [0.1.0](https://github.com/blocdraig/antelope-ship/releases/tag/v0.1.0) — 2026-12-30
+
 - Prepared the npm SDK with platform-specific optional binaries and a release workflow that scans npm and Cargo archives for personal paths and email addresses.
 
 - Enabled Cargo path sanitization in the native build scripts and retained independent binary path checks.

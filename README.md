@@ -4,18 +4,25 @@ Read Antelope State History Plugin (SHIP) blocks from a WebSocket or replay save
 
 **Early development · SHIP v0 · MIT**
 
-Tested on WAX Mainnet, WAX Testnet and Jungle4. No registry release yet.
+Tested on WAX Mainnet, WAX Testnet and Jungle4.
+
+## Rust
+
+Install from [crates.io](https://crates.io/crates/antelope-ship) with Rust 1.95 or newer. Omit `--features client` for offline decoding.
+
+```sh
+cargo add antelope-ship --features client
+```
 
 ## Node.js quick start
 
-Build from the repository root with Node.js 22.12+, pnpm 12.31.0, npm and rustup. The checkout pins Rust 1.101.0.
+Install from [npm](https://www.npmjs.com/package/antelope-ship) with Node.js 22.12 or newer. Keep optional dependencies enabled for the native addon.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm bundle
+npm install antelope-ship
 ```
 
-In your application, run `npm install /path/to/antelope-ship/target/antelope-ship-0.1.0.tgz`. The archive includes a native addon for the build platform.
+See the [Node.js guide](docs/node.md) for supported platforms and source builds.
 
 ### Read the latest irreversible block
 

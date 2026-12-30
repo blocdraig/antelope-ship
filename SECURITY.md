@@ -8,6 +8,6 @@ Include the affected revision, runtime, impact and a minimal synthetic reproduct
 
 ## Scope
 
-During initial development, fixes target the latest source on `main`. There are no supported registry releases yet.
+During initial development, fixes target the latest source on `main`. Include the package version when reporting an issue with a registry release.
 
 The optional `bench/legacy` package pins older libraries for comparisons. Its dependency tree has known advisories, including [GHSA-vjh7-7g9h-fjfh](https://github.com/advisories/GHSA-vjh7-7g9h-fjfh). It has its own lockfile and is excluded from the SDK install and distribution. Use only trusted inputs in an isolated environment without credentials. Run `pnpm --dir bench/legacy audit` to review current findings.
